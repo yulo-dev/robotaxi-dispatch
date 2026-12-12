@@ -1,7 +1,7 @@
 # robotaxi-dispatch
 
 A robotaxi dispatch backend in Go with an offline fleet simulator. The service takes ride requests over HTTP, writes them to Postgres with a transactional outbox, and matches them to vehicles in batches: Redis GEO for candidates, A* on a road network for ETAs, and the Hungarian algorithm for the assignment. A deterministic simulator compares batched assignment with greedy matching on the same demand.
-
+ 
 ## Results
 
 Simulation, 5 seeds per configuration, mean ± sample std. Every strategy runs on the same demand and fleet start positions for a given seed, and vehicles always move along A* routes; the strategies differ only in the cost they decide with and the solver. Copied from [`docs/results.md`](docs/results.md), which `make bench` regenerates:
